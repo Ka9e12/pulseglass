@@ -1,6 +1,6 @@
 [build-system]
 requires = ["setuptools>=68.0", "wheel"]
-build-backend = "setuptools.backends._legacy:_Backend"
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "pulseglass"
@@ -9,7 +9,7 @@ description = "PulseGlass - 本地心率悬浮监测器"
 requires-python = ">=3.10"
 dependencies = [
     "bleak>=0.22.0",
-    "PyQt5>=5.15.0",
+    "PyQt5>=5.15.5",
     "qasync>=0.27.1",
 ]
 
