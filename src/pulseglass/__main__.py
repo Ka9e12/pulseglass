@@ -16,13 +16,10 @@ def main():
     config = load_config(Path("config.json"))
     mac = config.get("device", {}).get("mac_address", "")
 
-    if not mac:
-        print("未配置设备 MAC 地址。")
-        print("请运行 `py scan_devices.py` 找到手环 MAC，")
-        print("然后填入 config.json 的 device.mac_address 字段。")
-        sys.exit(1)
-
-    print(f"正在启动，目标设备: {mac}")
+    if mac:
+        print(f"已配置设备: {mac}")
+    else:
+        print("未配置 MAC 地址，将自动扫描心率设备...")
 
     app = QApplication(sys.argv)
     pg = PulseGlassApp(config, app)
