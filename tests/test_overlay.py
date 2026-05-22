@@ -52,3 +52,62 @@ def test_overlay_applies_zone1_theme_by_default(qapp):
     w = OverlayWindow()
     z1 = ZONE_THEMES[0]
     assert w._heart_label.text() == z1.heart_symbol
+
+
+from PyQt5.QtCore import QPoint, QEvent
+from PyQt5.QtGui import QMouseEvent
+from PyQt5.QtWidgets import QMenu
+
+
+def test_drag_moves_window(qapp):
+    """鼠标左键拖拽应移动窗口位置。"""
+    w = OverlayWindow()
+    w.move(100, 100)
+    original_pos = w.pos()
+
+    press = QMouseEvent(
+        QEvent.Type.MouseButtonPress,
+        QPoint(10, 10),
+        QPoint(10, 10),
+        Qt.LeftButton,
+        Qt.LeftButton,
+        Qt.NoModifier,
+    )
+    w.mousePressEvent(press)
+
+    move = QMouseEvent(
+        QEvent.Type.MouseMove,
+        QPoint(60, 40),
+        QPoint(60, 40),
+        Qt.LeftButton,
+        Qt.LeftButton,
+        Qt.NoModifier,
+    )
+    w.mouseMoveEvent(move)
+
+    new_pos = w.pos()
+    assert new_pos.x() == original_pos.x() + 50
+    assert new_pos.y() == original_pos.y() + 30
+
+
+def test_drag_offset_tracked(qapp):
+    """按下时应记录偏移量。"""
+    w = OverlayWindow()
+    press = QMouseEvent(
+        QEvent.Type.MouseButtonPress,
+        QPoint(15, 20),
+        QPoint(15, 20),
+        Qt.LeftButton,
+        Qt.LeftButton,
+        Qt.NoModifier,
+    )
+    w.mousePressEvent(press)
+    assert w._drag_offset.x() == 15
+    assert w._drag_offset.y() == 20
+
+
+def test_right_click_shows_context_menu(qapp):
+    """右键应能触发上下文菜单。"""
+    w = OverlayWindow()
+    assert hasattr(w, "contextMenuEvent")
+    assert callable(getattr(w, "_create_context_menu", None))

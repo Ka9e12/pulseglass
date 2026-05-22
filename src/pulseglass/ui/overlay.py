@@ -5,9 +5,9 @@
 
 from __future__ import annotations
 
-from PyQt5.QtCore import Qt
+from PyQt5.QtCore import Qt, QPoint
 from PyQt5.QtGui import QPainter
-from PyQt5.QtWidgets import QWidget, QLabel, QHBoxLayout
+from PyQt5.QtWidgets import QWidget, QLabel, QHBoxLayout, QMenu, QAction
 
 from pulseglass.core.zones import Zone, get_zone
 from pulseglass.ui.themes import ZONE_THEMES
@@ -41,6 +41,9 @@ class OverlayWindow(QWidget):
 
         layout.addWidget(self._heart_label)
         layout.addWidget(self._bpm_label)
+
+        self._drag_offset = QPoint()
+        self._create_context_menu()
 
         self._apply_theme(ZONE_THEMES[0])
         self.setFixedSize(200, 60)
@@ -80,3 +83,29 @@ class OverlayWindow(QWidget):
             f"color: {color_hex}; font-size: {theme.font_size}px; font-weight: bold; border: none;"
         )
         self._bpm_label.setText(f"{self._bpm} bpm")
+
+    def mousePressEvent(self, event):
+        """鼠标按下：记录拖拽偏移量。"""
+        if event.button() == Qt.LeftButton:
+            self._drag_offset = event.pos()
+
+    def mouseMoveEvent(self, event):
+        """鼠标移动：拖拽窗口。"""
+        if event.buttons() & Qt.LeftButton:
+            self.move(self.pos() + event.pos() - self._drag_offset)
+
+    def mouseReleaseEvent(self, event):
+        """鼠标释放。"""
+        pass
+
+    def contextMenuEvent(self, event):
+        """右键菜单。"""
+        self._context_menu.exec_(event.globalPos())
+
+    def _create_context_menu(self):
+        """创建右键上下文菜单。"""
+        self._context_menu = QMenu(self)
+
+        quit_action = QAction("退出 PulseGlass", self)
+        quit_action.triggered.connect(self.close)
+        self._context_menu.addAction(quit_action)
