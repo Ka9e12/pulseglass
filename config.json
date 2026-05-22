@@ -1,4 +1,7 @@
 {
+    "device": {
+        "mac_address": ""
+    },
     "ble": {
         "scan_timeout": 10.0,
         "reconnect_interval": 5.0

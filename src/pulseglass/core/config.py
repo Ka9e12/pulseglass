@@ -6,6 +6,9 @@ from pathlib import Path
 from typing import Any
 
 DEFAULT_CONFIG: dict[str, Any] = {
+    "device": {
+        "mac_address": "",
+    },
     "ble": {
         "scan_timeout": 10.0,
         "reconnect_interval": 5.0,
