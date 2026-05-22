@@ -1,5 +1,6 @@
 """配置管理：加载 config.json，缺失时使用默认值。"""
 
+import copy
 import json
 from pathlib import Path
 from typing import Any
@@ -23,7 +24,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
 }
 
 
-def _deep_merge(base: dict, override: dict) -> dict:
+def _deep_merge(base: dict[str, Any], override: dict[str, Any]) -> dict[str, Any]:
     """递归合并两个字典，override 中的值覆盖 base。"""
     result = base.copy()
     for key, value in override.items():
@@ -37,7 +38,7 @@ def _deep_merge(base: dict, override: dict) -> dict:
 def load_config(config_path: Path) -> dict[str, Any]:
     """从 JSON 文件加载配置，文件不存在时返回默认配置。"""
     if not config_path.exists():
-        return DEFAULT_CONFIG.copy()
+        return copy.deepcopy(DEFAULT_CONFIG)
 
     with open(config_path, encoding="utf-8") as f:
         user_config = json.load(f)
