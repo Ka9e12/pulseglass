@@ -1,0 +1,15 @@
+{
+    "ble": {
+        "scan_timeout": 10.0,
+        "reconnect_interval": 5.0
+    },
+    "ui": {
+        "opacity": 0.85,
+        "default_x": 50,
+        "default_y": 50
+    },
+    "zones": {
+        "zone1_max": 90,
+        "zone2_max": 130
+    }
+}
