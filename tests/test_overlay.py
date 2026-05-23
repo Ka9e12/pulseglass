@@ -111,3 +111,47 @@ def test_right_click_shows_context_menu(qapp):
     w = OverlayWindow()
     assert hasattr(w, "contextMenuEvent")
     assert callable(getattr(w, "_create_context_menu", None))
+
+
+import math
+
+
+def test_animation_breath_timer_on_zone1(qapp):
+    """Zone 1 should start breath timer."""
+    w = OverlayWindow()
+    w.update_bpm(60)
+    assert w._breath_timer is not None
+    assert w._breath_timer.isActive()
+
+
+def test_animation_beat_timer_on_zone2(qapp):
+    """Zone 2 should start heartbeat timer."""
+    w = OverlayWindow()
+    w.update_bpm(100)
+    assert w._beat_timer is not None
+    assert w._beat_timer.isActive()
+
+
+def test_animation_shake_timer_on_zone3(qapp):
+    """Zone 3 should start shake timer."""
+    w = OverlayWindow()
+    w.update_bpm(150)
+    assert w._shake_timer is not None
+    assert w._shake_timer.isActive()
+
+
+def test_zone_switch_stops_previous_animation(qapp):
+    """Switching zones should stop previous zone animation."""
+    w = OverlayWindow()
+    w.update_bpm(60)
+    assert w._breath_timer.isActive()
+    w.update_bpm(100)
+    assert not w._breath_timer.isActive()
+
+
+def test_beat_interval_matches_bpm(qapp):
+    """Zone 2 beat interval should match BPM."""
+    w = OverlayWindow()
+    w.update_bpm(120)
+    interval = w._beat_timer.interval()
+    assert 450 <= interval <= 550

@@ -18,6 +18,8 @@ class ZoneTheme:
     text_color: QColor
     font_size: int
     heart_symbol: str
+    breath_speed: float = 0.0
+    shake_amplitude: int = 0
 
 
 ZONE_THEMES: list[ZoneTheme] = [
@@ -27,6 +29,7 @@ ZONE_THEMES: list[ZoneTheme] = [
         text_color=QColor(255, 255, 255, 230),
         font_size=18,
         heart_symbol="♥",
+        breath_speed=0.8,
     ),
     ZoneTheme(
         label="Zone 2",
@@ -41,5 +44,6 @@ ZONE_THEMES: list[ZoneTheme] = [
         text_color=QColor(255, 255, 255, 255),
         font_size=32,
         heart_symbol="❤",
+        shake_amplitude=3,
     ),
 ]
