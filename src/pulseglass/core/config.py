@@ -20,15 +20,18 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "default_x": 50,
         "default_y": 50,
     },
-    "zones": {
-        "zone1_max": 90,
-        "zone2_max": 130,
+    "mode": "fixed_bpm",
+    "skin": "default",
+    "fixed_zones": {
+        "zone1_max": 75,
+        "zone2_max": 95,
+        "zone3_max": 115,
+        "zone4_max": 130,
     },
 }
 
 
 def _deep_merge(base: dict[str, Any], override: dict[str, Any]) -> dict[str, Any]:
-    """递归合并两个字典，override 中的值覆盖 base。"""
     result = base.copy()
     for key, value in override.items():
         if key in result and isinstance(result[key], dict) and isinstance(value, dict):
@@ -39,7 +42,6 @@ def _deep_merge(base: dict[str, Any], override: dict[str, Any]) -> dict[str, Any
 
 
 def load_config(config_path: Path) -> dict[str, Any]:
-    """从 JSON 文件加载配置，文件不存在时返回默认配置。"""
     if not config_path.exists():
         return copy.deepcopy(DEFAULT_CONFIG)
 

@@ -1,6 +1,8 @@
-"""悬浮窗视觉演示：模拟心率波动，展示三区间动画效果。
+"""悬浮窗视觉演示。
 
 用法: py demo_overlay.py
+右键 → Skin 切换 Default / HypeRate。
+右键 → Display Mode 切换 Classic / Data Panel / Minimal。
 按 Ctrl+C 退出。
 """
 
@@ -11,12 +13,15 @@ from PyQt5.QtWidgets import QApplication
 from PyQt5.QtCore import QTimer
 
 from pulseglass.ui.overlay import OverlayWindow
+from pulseglass.ui.themes import DisplayMode, get_skin
 
 
 def main():
     app = QApplication(sys.argv)
 
     window = OverlayWindow()
+    window.set_skin(get_skin("default"))
+    window.set_display_mode(DisplayMode.CLASSIC)
     window.move(100, 100)
     window.show()
 
@@ -24,19 +29,17 @@ def main():
 
     def tick():
         nonlocal bpm
-        delta = random.choice([-8, -5, -3, -1, 0, 1, 3, 5, 8, 12, 20])
-        bpm = max(50, min(180, bpm + delta))
+        delta = random.choice([-10, -6, -3, 0, 3, 6, 10, 15, 25])
+        bpm = max(50, min(190, bpm + delta))
         window.update_bpm(bpm)
 
     timer = QTimer()
     timer.timeout.connect(tick)
     timer.start(1000)
 
-    print("PulseGlass Animation Demo")
-    print("Watch the overlay window:")
-    print("  Zone 1 (BPM<90):   breathing glow")
-    print("  Zone 2 (90-130):   heartbeat synced to BPM")
-    print("  Zone 3 (BPM>130):  flashing + shaking")
+    print("PulseGlass V2.0 — Default skin loaded")
+    print("Right-click overlay → Skin to switch between Default / HypeRate")
+    print("Right-click overlay → Display Mode to switch Classic / Data Panel / Minimal")
     print("Press Ctrl+C to exit")
 
     sys.exit(app.exec_())

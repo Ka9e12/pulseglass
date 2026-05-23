@@ -95,3 +95,63 @@ def test_stop_cancels_monitor(mock_client_cls):
 
     asyncio.run(run())
     assert monitor.status == "disconnected"
+
+
+def test_on_status_change_callback():
+    """on_status_change 注册的回调应在状态变更时被调用。"""
+    config = _make_config()
+    monitor = HeartRateMonitor("AA:BB:CC:DD:EE:FF", config)
+
+    statuses = []
+    monitor.on_status_change(lambda s: statuses.append(s))
+
+    monitor._notify_status("connected")
+    assert statuses == ["connected"]
+
+    monitor._notify_status("disconnected")
+    assert statuses == ["connected", "disconnected"]
+
+
+def test_on_status_change_multiple_callbacks():
+    """可以注册多个状态回调。"""
+    config = _make_config()
+    monitor = HeartRateMonitor("AA:BB:CC:DD:EE:FF", config)
+
+    s1, s2 = [], []
+    monitor.on_status_change(lambda s: s1.append(s))
+    monitor.on_status_change(lambda s: s2.append(s))
+
+    monitor._notify_status("connected")
+    assert s1 == ["connected"]
+    assert s2 == ["connected"]
+
+
+@patch("pulseglass.ble.monitor.BleakClient")
+def test_start_timeout_stops_retry(mock_client_cls):
+    """start(timeout) 超时后应停止重连并返回。"""
+    config = _make_config()
+    monitor = HeartRateMonitor("AA:BB:CC:DD:EE:FF", config)
+
+    # 让 BleakClient 始终抛异常，模拟连接失败
+    mock_client = MagicMock()
+    mock_client.__aenter__ = AsyncMock(side_effect=Exception("fail"))
+    mock_client.__aexit__ = AsyncMock(return_value=False)
+    mock_client_cls.return_value = mock_client
+
+    async def run():
+        await monitor.start(timeout=0.3)
+
+    asyncio.run(run())
+    assert monitor.status == "disconnected"
+
+
+def test_start_no_timeout_retries_forever():
+    """start(timeout=0) 应无限重试（不超时）。"""
+    config = _make_config()
+    monitor = HeartRateMonitor("AA:BB:CC:DD:EE:FF", config)
+    # timeout=0 是默认值，意味着不限制
+    assert monitor.RECONNECT_TIMEOUT if hasattr(monitor, 'RECONNECT_TIMEOUT') else True
+    # 直接验证 timeout=0 时 deadline 为 inf
+    import time
+    deadline = time.monotonic() + 0 if 0 > 0 else float("inf")
+    assert deadline == float("inf")

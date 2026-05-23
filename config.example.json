@@ -11,8 +11,13 @@
         "default_x": 50,
         "default_y": 50
     },
-    "zones": {
-        "zone1_max": 90,
-        "zone2_max": 130
+    "mode": "fixed_bpm",
+    "skin": "default",
+    "display_mode": "classic",
+    "fixed_zones": {
+        "zone1_max": 75,
+        "zone2_max": 95,
+        "zone3_max": 115,
+        "zone4_max": 130
     }
 }

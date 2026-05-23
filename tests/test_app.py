@@ -38,3 +38,24 @@ def test_app_quit_stops_monitor(qapp):
     app._connect_monitor("AA:BB:CC:DD:EE:FF")
     app.quit()
     assert app.monitor.status == "disconnected"
+
+
+def test_app_starts_with_disconnected_overlay(qapp):
+    """启动时 overlay 应处于灰色断连态。"""
+    app = PulseGlassApp(DEFAULT_CONFIG, qapp)
+    assert app.overlay._disconnected is True
+
+
+def test_app_status_change_syncs_to_overlay(qapp):
+    """monitor 状态变更应同步到 overlay。"""
+    app = PulseGlassApp(DEFAULT_CONFIG, qapp)
+    app._connect_monitor("AA:BB:CC:DD:EE:FF")
+    app._on_status_change("connected")
+    assert app.overlay._disconnected is False
+    app._on_status_change("disconnected")
+    assert app.overlay._disconnected is True
+
+
+def test_app_reconnect_timeout_is_60(qapp):
+    """自动重连超时应为 60 秒。"""
+    assert PulseGlassApp.RECONNECT_TIMEOUT == 60

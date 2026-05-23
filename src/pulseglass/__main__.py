@@ -1,19 +1,28 @@
 """PulseGlass 入口点。支持 `py -m pulseglass` 启动。"""
 
 import sys
+from pathlib import Path
 
 from PyQt5.QtWidgets import QApplication
 
 from pulseglass.app import PulseGlassApp
 from pulseglass.core.config import load_config
-from pathlib import Path
+
+
+def _app_dir() -> Path:
+    """获取应用根目录（兼容打包后 exe 和开发环境）。"""
+    # PyInstaller 打包后 sys.executable 指向 exe 本身
+    if getattr(sys, "frozen", False):
+        return Path(sys.executable).resolve().parent
+    return Path(__file__).resolve().parent.parent.parent
 
 
 def main():
     pulseglass = __import__("pulseglass")
     print(f"PulseGlass v{pulseglass.__version__}")
 
-    config = load_config(Path("config.json"))
+    base = _app_dir()
+    config = load_config(base / "config.json")
     mac = config.get("device", {}).get("mac_address", "")
 
     if mac:

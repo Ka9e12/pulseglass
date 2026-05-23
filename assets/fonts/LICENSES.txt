@@ -1,0 +1,16 @@
+Fonts bundled in this project are from Google Fonts (https://fonts.google.com)
+and licensed under the SIL Open Font License 1.1.
+
+Full license text: https://scripts.sil.org/OFL
+
+Font Name          | Copyright Holder
+-------------------|-----------------------------------------------
+Bangers            | Copyright 2010 The Bangers Project Authors
+Orbitron           | Copyright 2009 The Orbitron Project Authors
+Permanent Marker   | Copyright 2010 The Permanent Marker Project Authors
+Press Start 2P     | Copyright 2012 The Press Start 2P Project Authors
+Rajdhani           | Copyright 2014 The Rajdhani Project Authors
+
+SIL OFL permits bundling, use, and modification provided the font
+names are not used without explicit permission. See the full license
+for details.
