@@ -1,4 +1,4 @@
-"""悬浮窗视觉演示：显示一个模拟心率变化的悬浮窗。
+"""悬浮窗视觉演示：模拟心率波动，展示三区间动画效果。
 
 用法: py demo_overlay.py
 按 Ctrl+C 退出。
@@ -17,23 +17,27 @@ def main():
     app = QApplication(sys.argv)
 
     window = OverlayWindow()
-    window.move(50, 50)
+    window.move(100, 100)
     window.show()
 
-    bpm = 72
+    bpm = 60
 
     def tick():
         nonlocal bpm
-        bpm = max(50, min(170, bpm + random.randint(-8, 8)))
+        delta = random.choice([-8, -5, -3, -1, 0, 1, 3, 5, 8, 12, 20])
+        bpm = max(50, min(180, bpm + delta))
         window.update_bpm(bpm)
 
     timer = QTimer()
     timer.timeout.connect(tick)
     timer.start(1000)
 
-    print("PulseGlass 悬浮窗演示已启动")
-    print("心率将每秒随机波动，观察窗口颜色和字号变化")
-    print("按 Ctrl+C 退出")
+    print("PulseGlass Animation Demo")
+    print("Watch the overlay window:")
+    print("  Zone 1 (BPM<90):   breathing glow")
+    print("  Zone 2 (90-130):   heartbeat synced to BPM")
+    print("  Zone 3 (BPM>130):  flashing + shaking")
+    print("Press Ctrl+C to exit")
 
     sys.exit(app.exec_())
 
