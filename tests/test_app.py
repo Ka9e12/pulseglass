@@ -24,10 +24,11 @@ def test_app_connect_monitor_creates_and_binds(qapp):
     assert app.monitor._address == "AA:BB:CC:DD:EE:FF"
 
 
-def test_app_heart_rate_signal_updates_overlay(qapp):
-    """BPM 信号应通过 bridge 更新 overlay。"""
+def test_app_heart_rate_callback_updates_overlay(qapp):
+    """心率回调应更新 overlay。"""
     app = PulseGlassApp(DEFAULT_CONFIG, qapp)
-    app._bridge.bpm_updated.emit(88)
+    app._connect_monitor("AA:BB:CC:DD:EE:FF")
+    app._on_heart_rate(88)
     assert app.overlay._bpm == 88
 
 
